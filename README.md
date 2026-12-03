@@ -45,11 +45,14 @@ O projeto segue a **arquitetura Medallion** em três camadas sobre o banco `cart
    .venv\Scripts\activate
    pip install -r requirements.txt
    ```
-2. **Configurar as credenciais do MySQL:**
-   ```bash
-   copy .env.example .env
+2. **Configurar as credenciais do MySQL:** crie o arquivo `.env` na raiz do projeto com as variáveis abaixo e preencha `MYSQL_PASSWORD` com a sua senha do MySQL:
+   ```env
+   MYSQL_HOST=localhost
+   MYSQL_PORT=3306
+   MYSQL_USER=root
+   MYSQL_PASSWORD=sua_senha_aqui
+   MYSQL_DATABASE=cartao_corporativo
    ```
-   Preencha `MYSQL_PASSWORD` no arquivo `.env` com a sua senha do MySQL.
 3. **Criar o banco e as tabelas:** execute `sql/0_criar_banco.sql` no MySQL Workbench (ou cliente MySQL) e valide o ambiente:
    ```bash
    python scripts/0_testar_ambiente.py
